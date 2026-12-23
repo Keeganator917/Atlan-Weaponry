@@ -1,6 +1,7 @@
 package keeganator.atlanweaponry.entity;
 
 import keeganator.atlanweaponry.item.ModItems;
+import keeganator.atlanweaponry.util.ChannelingAimAssist;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -99,6 +100,8 @@ public class HellforkEntity extends AbstractArrow {
                 this.returnTimer++;
             }
         }
+
+        ChannelingAimAssist.tick(this, this.dealtDamage || this.isInGround());
 
         super.tick();
     }
