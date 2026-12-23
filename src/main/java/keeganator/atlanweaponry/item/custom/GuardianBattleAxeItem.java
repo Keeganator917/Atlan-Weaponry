@@ -1,9 +1,10 @@
 package keeganator.atlanweaponry.item.custom;
 
 import keeganator.atlanweaponry.enchantments.ModEnchantments;
-import keeganator.atlanweaponry.screen.TorrentScreen;
+import keeganator.atlanweaponry.util.network.OpenTorrentPayload;
+import keeganator.atlanweaponry.util.network.TorrentPayload;
 import net.fabricmc.fabric.api.item.v1.EnchantingContext;
-import net.minecraft.client.Minecraft;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -83,6 +84,7 @@ public class GuardianBattleAxeItem extends Item {
     @Override
     public InteractionResult use(Level world, Player user, InteractionHand hand) {
         ItemStack stack = user.getItemInHand(hand);
+
         Holder<Enchantment> torrent =
                 world.registryAccess()
                         .lookupOrThrow(Registries.ENCHANTMENT)
@@ -91,10 +93,12 @@ public class GuardianBattleAxeItem extends Item {
 
         if (torrent != null) {
             int level = EnchantmentHelper.getItemEnchantmentLevel(torrent, stack);
+
             if (level > 0 && user.isUnderWater() && !user.getCooldowns().isOnCooldown(stack)) {
-                if (world.isClientSide()) {
-                    user.getCooldowns().addCooldown(stack, 400);
-                    Minecraft.getInstance().gui.setScreen(new TorrentScreen());
+                if (!world.isClientSide() && user instanceof ServerPlayer serverPlayer) {
+                    serverPlayer.getCooldowns().addCooldown(stack, 400);
+
+                    ServerPlayNetworking.send(serverPlayer, new OpenTorrentPayload());
                 }
             }
         }

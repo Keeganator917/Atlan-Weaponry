@@ -4,7 +4,9 @@ import keeganator.atlanweaponry.entity.client.ModEntityRenderers;
 import keeganator.atlanweaponry.item.ModItems;
 import keeganator.atlanweaponry.particles.ModParticles;
 import keeganator.atlanweaponry.particles.ShellStunParticle;
+import keeganator.atlanweaponry.screen.TorrentScreen;
 import keeganator.atlanweaponry.util.network.ModNetworking;
+import keeganator.atlanweaponry.util.network.OpenTorrentPayload;
 import keeganator.atlanweaponry.util.network.ShowNeptunesOfferingPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -25,6 +27,13 @@ public class AtlanWeaponryClient implements ClientModInitializer {
                     if (player != null) {
                         player.displayItemActivation(new ItemStack(ModItems.NEPTUNES_OFFERING));
                     }
+                })
+        );
+
+        ClientPlayNetworking.registerGlobalReceiver(
+                OpenTorrentPayload.ID,
+                (payload, context) -> context.client().execute(() -> {
+                    context.client().gui.setScreen(new TorrentScreen());
                 })
         );
 

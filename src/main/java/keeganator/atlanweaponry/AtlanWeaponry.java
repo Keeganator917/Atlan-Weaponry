@@ -12,6 +12,7 @@ import keeganator.atlanweaponry.item.ModItems;
 import keeganator.atlanweaponry.loottables.ModLootTableModifiers;
 import keeganator.atlanweaponry.particles.ModParticles;
 import keeganator.atlanweaponry.sound.ModSounds;
+import keeganator.atlanweaponry.util.HasPoseidonsBlessingCondition;
 import keeganator.atlanweaponry.util.ModTags;
 import keeganator.atlanweaponry.util.ThunderstormBuffs;
 import keeganator.atlanweaponry.util.network.ModNetworking;
@@ -64,11 +65,14 @@ public class AtlanWeaponry implements ModInitializer {
 		ModEntities.registerModEntities();
 
 		ModCriteria.init();
+		HasPoseidonsBlessingCondition.register();
 		ModSounds.initialize();
 
 		ModEnchantmentEffects.registerEnchantmentEffects();
 		ModLootTableModifiers.modifyLootTables();
 		ModParticles.init();
+
+		AtlanWeaponryConfig.load();
 
 		TorrentTravelComponent.registerTickEvent();
 

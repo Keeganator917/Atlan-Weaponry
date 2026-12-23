@@ -36,6 +36,8 @@ public class ModNetworking {
 
         PayloadTypeRegistry.clientboundPlay().register(TorrentPayload.ID, TorrentPayload.CODEC);
 
+        PayloadTypeRegistry.clientboundPlay().register(OpenTorrentPayload.ID, OpenTorrentPayload.CODEC);
+
     }
 
     private static void handleTorrentActivate(TorrentPayload payload, ServerPlayNetworking.Context context) {

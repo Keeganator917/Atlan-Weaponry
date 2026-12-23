@@ -45,7 +45,8 @@ public class ModLootTableModifiers {
 
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
             if (key.identifier().equals(Identifier.fromNamespaceAndPath("minecraft", "chests/bastion_treasure"))) {
-                tableBuilder.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ModItems.HELLFORK_SCRAP).setWeight(10)));
+                tableBuilder.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).when(LootItemRandomChanceCondition.randomChance(0.3f))
+                        .add(LootItem.lootTableItem(ModItems.HELLFORK_SCRAP)));
             }
         });
     }
